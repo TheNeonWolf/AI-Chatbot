@@ -1,0 +1,261 @@
+
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": [
+        "Hi",
+        "Hello",
+        "Hey there",
+        "Good morning",
+        "Good evening",
+        "How are you?",
+        "Is anyone there?",
+        "Hey, can we talk?"
+      ],
+      "responses": [
+        "Hello! How can I help you today?",
+        "Hey! What would you like to learn?",
+        "Hi there! Ready to explore some programming concepts?",
+        "Hello! Feel free to ask me anything about programming or AI."
+      ]
+    },
+    {
+      "tag": "goodbye",
+      "patterns": [
+        "Bye",
+        "Goodbye",
+        "See you later",
+        "I have to go",
+        "Talk to you later",
+        "That's all for now",
+        "Catch you later",
+        "I'm leaving now"
+      ],
+      "responses": [
+        "Goodbye! Keep learning and coding!",
+        "See you later! Happy programming!",
+        "Take care! Come back whenever you need help.",
+        "Bye! Good luck with your projects."
+      ]
+    },
+    {
+      "tag": "thanks",
+      "patterns": [
+        "Thank you",
+        "Thanks a lot",
+        "That was helpful",
+        "I appreciate your help",
+        "Thanks for explaining",
+        "You helped me understand",
+        "That's exactly what I needed"
+      ],
+      "responses": [
+        "You're welcome! Happy to help.",
+        "No problem! Keep up the great work.",
+        "Glad I could help!",
+        "Anytime! Let me know if you have more questions."
+      ]
+    },
+    {
+      "tag": "bot_capabilities",
+      "patterns": [
+        "What can you do?",
+        "How can you help me?",
+        "What are your features?",
+        "What topics do you know?",
+        "Can you teach me programming?",
+        "Can you help me with AI?",
+        "What are you designed for?"
+      ],
+      "responses": [
+        "I can help you learn programming, Python, machine learning, neural networks and other computer science topics.",
+        "I'm a programming and AI learning assistant. You can ask me questions, request examples or get help understanding technical concepts.",
+        "I can answer questions about Python, machine learning, deep learning, NLP and software development."
+      ]
+    },
+    {
+      "tag": "programming_basics",
+      "patterns": [
+        "What is programming?",
+        "What is coding?",
+        "What is a programming language?",
+        "Explain the basics of programming",
+        "What is software development?",
+        "Why do we need programming?",
+        "What is the difference between coding and programming?"
+      ],
+      "responses": [
+        "Programming is the process of writing instructions that tell a computer how to perform specific tasks.",
+        "Programming involves designing algorithms, writing code, testing programs and solving problems using computers.",
+        "A programming language is a way for humans to communicate instructions to computers. Examples include Python, Java and C++."
+      ]
+    },
+    {
+      "tag": "python_help",
+      "patterns": [
+        "Can you help me with Python?",
+        "How do I create a list in Python?",
+        "How do dictionaries work in Python?",
+        "How do I write a Python function?",
+        "Explain Python classes",
+        "What is a Python loop?",
+        "How do I use a for loop?",
+        "What is the difference between a list and a tuple?",
+        "How do I handle exceptions in Python?"
+      ],
+      "responses": [
+        "Python is a beginner-friendly programming language. Tell me which concept you're struggling with and I can explain it with examples.",
+        "I can help with Python functions, loops, lists, dictionaries, classes, object-oriented programming and much more.",
+        "Sure! Give me a Python problem or concept and I'll walk you through it step by step."
+      ]
+    },
+    {
+      "tag": "debugging",
+      "patterns": [
+        "My code is not working",
+        "Can you help me debug my code?",
+        "Why am I getting an error?",
+        "How do I fix a Python error?",
+        "My program keeps crashing",
+        "I'm getting a syntax error",
+        "How do I find bugs in my program?",
+        "Can you explain this error message?"
+      ],
+      "responses": [
+        "I'd be happy to help debug your code! Share the code and the error message you're receiving.",
+        "Debugging involves identifying and fixing errors in a program. Start by checking the error message and the line where it occurs.",
+        "Let's troubleshoot this together. Send me the relevant code and I'll help identify the problem."
+      ]
+    },
+    {
+      "tag": "machine_learning",
+      "patterns": [
+        "What is machine learning?",
+        "Explain supervised learning",
+        "What is unsupervised learning?",
+        "What is classification in machine learning?",
+        "Explain regression models",
+        "What is a decision tree?",
+        "How does random forest work?",
+        "What is overfitting?",
+        "What is the difference between classification and regression?"
+      ],
+      "responses": [
+        "Machine learning is a branch of artificial intelligence where computers learn patterns from data to make predictions or decisions.",
+        "Supervised learning uses labelled training data, while unsupervised learning finds patterns in data without labelled outputs.",
+        "Overfitting happens when a model learns the training data too closely and struggles to generalise to unseen data."
+      ]
+    },
+    {
+      "tag": "neural_networks",
+      "patterns": [
+        "What is a neural network?",
+        "Explain deep learning",
+        "What is an activation function?",
+        "How does backpropagation work?",
+        "What is gradient descent?",
+        "Explain stochastic gradient descent",
+        "What is the purpose of an optimizer?",
+        "What does dropout do?",
+        "How do neural networks learn?"
+      ],
+      "responses": [
+        "A neural network is a machine learning model inspired by the structure of biological brains. It consists of interconnected layers of artificial neurons.",
+        "Backpropagation calculates gradients of the loss with respect to model parameters so that the weights can be updated during training.",
+        "Gradient descent is an optimization algorithm that updates model parameters in the direction that reduces the loss function."
+      ]
+    },
+    {
+      "tag": "nlp",
+      "patterns": [
+        "What is natural language processing?",
+        "Explain NLP",
+        "What is tokenization?",
+        "What is lemmatization?",
+        "What is stemming?",
+        "What are stop words?",
+        "What is bag of words?",
+        "How do computers understand text?",
+        "What is text preprocessing?"
+      ],
+      "responses": [
+        "Natural Language Processing, or NLP, is a field of AI that allows computers to process and understand human language.",
+        "Tokenization breaks text into smaller units called tokens, which can be words or subwords.",
+        "Lemmatization converts words into their dictionary form, while stemming reduces words by removing prefixes or suffixes.",
+        "Bag of Words represents text as numerical vectors based on the occurrence of words in a vocabulary."
+      ]
+    },
+    {
+      "tag": "pytorch",
+      "patterns": [
+        "What is PyTorch?",
+        "How do I create a neural network in PyTorch?",
+        "What is nn.Module?",
+        "What is a tensor?",
+        "How does DataLoader work?",
+        "How do I train a model in PyTorch?",
+        "What does loss.backward do?",
+        "What is an optimizer in PyTorch?"
+      ],
+      "responses": [
+        "PyTorch is a popular machine learning framework used to build, train and deploy neural networks.",
+        "In PyTorch, nn.Module is the base class used to define neural network models.",
+        "A tensor is a multidimensional data structure similar to a NumPy array, but PyTorch tensors also support automatic differentiation and GPU computation."
+      ]
+    },
+    {
+      "tag": "learning_resources",
+      "patterns": [
+        "Where can I learn programming?",
+        "Can you recommend programming courses?",
+        "What are the best websites to learn Python?",
+        "Where can I practise coding?",
+        "Can you recommend machine learning tutorials?",
+        "Where can I learn deep learning?",
+        "What are some good coding resources?"
+      ],
+      "responses": [
+        "You can practise programming on HackerRank, LeetCode and Codewars. For structured courses, explore freeCodeCamp and Coursera.",
+        "For machine learning, consider the courses and tutorials from Andrew Ng, StatQuest and freeCodeCamp.",
+        "I recommend combining video tutorials with hands-on projects. Building things yourself is one of the best ways to learn."
+      ]
+    },
+    {
+      "tag": "project_ideas",
+      "patterns": [
+        "Give me some programming project ideas",
+        "What AI project should I build?",
+        "Suggest a beginner machine learning project",
+        "I want to build an NLP project",
+        "What are some good Python projects?",
+        "Give me a computer vision project idea",
+        "Suggest a project for my portfolio",
+        "What should I build to improve my skills?"
+      ],
+      "responses": [
+        "You could build a sentiment analysis application, an AI chatbot, a recommendation system or a handwritten digit classifier.",
+        "For a beginner machine learning project, try predicting house prices or classifying customer reviews.",
+        "A great portfolio project is one that solves a real problem and demonstrates your ability to design, implement and test a complete application."
+      ]
+    },
+    {
+      "tag": "study_plan",
+      "patterns": [
+        "How should I learn machine learning?",
+        "Can you create a study plan for me?",
+        "What should I learn before deep learning?",
+        "How do I become better at programming?",
+        "What should I learn after Python?",
+        "How should I prepare for an AI internship?",
+        "What is the best order to learn AI?",
+        "Can you suggest a learning roadmap?"
+      ],
+      "responses": [
+        "Start with Python, NumPy, pandas and basic statistics. Then learn classical machine learning before moving on to neural networks and deep learning.",
+        "I recommend learning concepts in stages and building small projects after each major topic.",
+        "For AI internships, develop your Python, data analysis, machine learning and software engineering skills while building projects to demonstrate your knowledge."
+      ]
+    }
+  ]
+}
