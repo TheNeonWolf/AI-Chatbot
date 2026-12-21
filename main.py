@@ -30,6 +30,8 @@ class ChatbotModel(nn.Module):
         x = self.dropout(x)
         x = self.fc3(x)
 
+        return x
+
 class ChatbotAssistant:
 
     def __init__(self, intents_path, function_mappings = None):
@@ -40,6 +42,14 @@ class ChatbotAssistant:
         self.vocabulary = []
         self.intents = []
         self.intents_responses = {}
+
+        self.confidence_threshold = 0.65
+
+        self.fallback_response = (
+            "Sorry, I'm not sure I understand that question. "
+            "Could you try rephrasing it? "
+            "I can help with programming, Python and AI topics."
+        )
 
         self.function_mappings = function_mappings
 
@@ -111,7 +121,7 @@ class ChatbotAssistant:
                 loss = criterion(output, batch_y)
                 loss.backward()
                 optimizer.step()
-                running_loss += loss
+                running_loss += loss.item() 
 
             print(f"Epoch: {epoch + 1} | Loss: {running_loss / len(loader):.4f}")
 
@@ -129,23 +139,57 @@ class ChatbotAssistant:
         self.model.load_state_dict(torch.load(model_path, weights_only=True))
 
     def process_message(self, input_message):
+
+        if self.model is None:
+            raise RuntimeError("The chatbot model has not been loaded.")
+
         words = self.tokenize_and_lemmatize(input_message)
+
+        vocabulary_set = set(self.vocabulary)
+
+        known_words = [
+            word for word in words
+            if word in vocabulary_set
+        ]
+
+        if not known_words:
+            return self.fallback_response
+
+
         bag = self.bag_of_words(words)
+
+        if not any(bag):
+            return self.fallback_response
 
         bag_tensor = torch.tensor([bag], dtype=torch.float32)
 
         self.model.eval()
+
         with torch.no_grad():
             predictions = self.model(bag_tensor)
 
-        predicted_class_index = predictions.argmax(predictions, dim=1).item()
+            probabilities = torch.softmax(predictions, dim=1)
+
+            confidence, predicted = torch.max(probabilities, dim=1)
+
+        confidence = confidence.item()
+
+        if confidence < self.confidence_threshold:
+            return self.fallback_response
+
+        predicted_class_index = predicted.item()
         predicted_intent = self.intents[predicted_class_index]
 
         if self.function_mappings:
             if predicted_intent in self.function_mappings:
-                self.function_mappings[predicted_intent]()
+                result = self.function_mappings[predicted_intent]()
 
-        if self.intents_responses[predicted_intent]:
-            return random.choice(self.intents_responses[predicted_intent])
-        else:
-            return None
+                if result is not None:
+                    return result
+
+        responses = self.intents_responses.get(predicted_intent, [])
+
+        if responses:
+            return random.choice(responses)
+
+        return self.fallback_response
