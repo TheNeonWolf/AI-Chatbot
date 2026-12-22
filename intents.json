@@ -1,18 +1,8 @@
-
 {
   "intents": [
     {
       "tag": "greeting",
-      "patterns": [
-        "Hi",
-        "Hello",
-        "Hey there",
-        "Good morning",
-        "Good evening",
-        "How are you?",
-        "Is anyone there?",
-        "Hey, can we talk?"
-      ],
+      "patterns": ["Hi", "Hello", "Hey there", "Good morning", "Good evening", "How are you?", "Is anyone there?", "Hey, can we talk?", "Hello bot", "Good afternoon", "Yo", "Hi, anybody around?"],
       "responses": [
         "Hello! How can I help you today?",
         "Hey! What would you like to learn?",
@@ -22,16 +12,7 @@
     },
     {
       "tag": "goodbye",
-      "patterns": [
-        "Bye",
-        "Goodbye",
-        "See you later",
-        "I have to go",
-        "Talk to you later",
-        "That's all for now",
-        "Catch you later",
-        "I'm leaving now"
-      ],
+      "patterns": ["Bye", "Goodbye", "See you later", "I have to go", "Talk to you later", "That's all for now", "Catch you later", "I'm leaving now", "See you tomorrow", "I'm done for today", "Time for me to log off", "Farewell"],
       "responses": [
         "Goodbye! Keep learning and coding!",
         "See you later! Happy programming!",
@@ -41,15 +22,7 @@
     },
     {
       "tag": "thanks",
-      "patterns": [
-        "Thank you",
-        "Thanks a lot",
-        "That was helpful",
-        "I appreciate your help",
-        "Thanks for explaining",
-        "You helped me understand",
-        "That's exactly what I needed"
-      ],
+      "patterns": ["Thank you", "Thanks a lot", "That was helpful", "I appreciate your help", "Thanks for explaining", "You helped me understand", "That's exactly what I needed", "Thanks, that makes sense now", "Great answer, cheers", "Much appreciated", "Many thanks", "That cleared things up"],
       "responses": [
         "You're welcome! Happy to help.",
         "No problem! Keep up the great work.",
@@ -59,202 +32,317 @@
     },
     {
       "tag": "bot_capabilities",
-      "patterns": [
-        "What can you do?",
-        "How can you help me?",
-        "What are your features?",
-        "What topics do you know?",
-        "Can you teach me programming?",
-        "Can you help me with AI?",
-        "What are you designed for?"
-      ],
+      "patterns": ["What can you do?", "How can you help me?", "What are your features?", "What topics do you know?", "Can you teach me programming?", "Can you help me with AI?", "What are you designed for?", "What subjects can you explain?", "Tell me about yourself", "Who are you?", "What are you able to answer?", "What kind of questions can I ask you?"],
       "responses": [
         "I can help you learn programming, Python, machine learning, neural networks and other computer science topics.",
         "I'm a programming and AI learning assistant. You can ask me questions, request examples or get help understanding technical concepts.",
-        "I can answer questions about Python, machine learning, deep learning, NLP and software development."
+        "I can answer questions about Python, machine learning, deep learning, NLP, PyTorch and software development."
       ]
     },
     {
       "tag": "programming_basics",
-      "patterns": [
-        "What is programming?",
-        "What is coding?",
-        "What is a programming language?",
-        "Explain the basics of programming",
-        "What is software development?",
-        "Why do we need programming?",
-        "What is the difference between coding and programming?"
-      ],
+      "patterns": ["What is programming?", "What is coding?", "What is a programming language?", "Explain the basics of programming", "What is software development?", "Why do we need programming?", "What is the difference between coding and programming?", "I'm new to coding, where do I start understanding it?", "How do computers follow instructions?", "What does a programmer actually do?", "Define source code", "Which programming language should a beginner pick?"],
       "responses": [
-        "Programming is the process of writing instructions that tell a computer how to perform specific tasks.",
-        "Programming involves designing algorithms, writing code, testing programs and solving problems using computers.",
-        "A programming language is a way for humans to communicate instructions to computers. Examples include Python, Java and C++."
+        "Programming is the process of writing instructions, in a language such as Python, Java or C++, that tell a computer how to perform specific tasks.",
+        "Programming means designing algorithms, writing code in a programming language, testing it and fixing problems so a computer does what you want.",
+        "A program is a set of instructions written in a programming language like Python, Java or C++. Programmers design, write and test that code to solve problems."
       ]
     },
     {
       "tag": "python_help",
-      "patterns": [
-        "Can you help me with Python?",
-        "How do I create a list in Python?",
-        "How do dictionaries work in Python?",
-        "How do I write a Python function?",
-        "Explain Python classes",
-        "What is a Python loop?",
-        "How do I use a for loop?",
-        "What is the difference between a list and a tuple?",
-        "How do I handle exceptions in Python?"
-      ],
+      "patterns": ["Can you help me with Python?", "I need help with Python", "Teach me Python", "Is Python good for beginners?", "Why should I learn Python?", "What is Python used for?", "Explain Python basics", "I'm stuck on a Python problem", "Can you explain Python syntax?", "Help me understand Python code", "What is Python?", "Python question"],
       "responses": [
-        "Python is a beginner-friendly programming language. Tell me which concept you're struggling with and I can explain it with examples.",
-        "I can help with Python functions, loops, lists, dictionaries, classes, object-oriented programming and much more.",
-        "Sure! Give me a Python problem or concept and I'll walk you through it step by step."
+        "Python is a beginner-friendly programming language used for web development, data science, automation and AI. Tell me which concept you're struggling with and I can explain it with examples.",
+        "Sure! Python is readable and versatile. Give me a Python problem or concept and I'll walk you through it step by step.",
+        "I can help with Python syntax, variables, functions, loops, data structures, classes and more. Tell me what you're working on."
+      ]
+    },
+    {
+      "tag": "python_data_structures",
+      "patterns": ["How do I create a list in Python?", "How do dictionaries work in Python?", "What is the difference between a list and a tuple?", "What is a Python set?", "How do I add items to a list?", "How do I loop through a dictionary?", "When should I use a tuple instead of a list?", "How do I access a value by key?", "Explain Python data structures", "How do I remove an element from a list?", "What does list slicing do?", "Are tuples mutable?"],
+      "responses": [
+        "Python's core data structures are lists (ordered and mutable, written [1, 2, 3]), tuples (ordered and immutable, written (1, 2, 3)), dictionaries (key-value pairs, written {'a': 1}) and sets (unique unordered items).",
+        "Use a list when you need an ordered collection you can change, a tuple for fixed data that shouldn't change, a dictionary to look values up by key, and a set for unique items.",
+        "In Python, lists and tuples keep items in order, but only lists can be modified. Dictionaries map keys to values for fast lookup, and sets store unique values."
+      ]
+    },
+    {
+      "tag": "python_functions",
+      "patterns": ["How do I write a Python function?", "What is a function?", "How do I define a function with def?", "What does return do?", "What are function parameters?", "How do I pass arguments to a function?", "What is a lambda function?", "What are default arguments?", "Explain functions in Python", "How do I call a function?", "What are *args and **kwargs?", "Why should I use functions?"],
+      "responses": [
+        "A function is a reusable block of code. In Python you define one with def, give it parameters, and use return to send a result back: def add(a, b): return a + b.",
+        "Functions let you name a piece of logic and reuse it. Define them with def, pass in arguments (including defaults, *args and **kwargs), and use return to give back a value.",
+        "In Python, def creates a function that can take parameters and return a value. Lambdas are small anonymous functions, and default arguments or *args and **kwargs make functions more flexible."
+      ]
+    },
+    {
+      "tag": "python_loops",
+      "patterns": ["What is a Python loop?", "How do I use a for loop?", "What is a while loop?", "How do I repeat code several times?", "How do I iterate over a list?", "What does break do in a loop?", "What does range() do?", "Explain loops in Python", "How do I stop an infinite loop?", "What is the difference between for and while loops?", "How do I loop with an index?", "What does continue do?"],
+      "responses": [
+        "Loops repeat code. A for loop iterates over a sequence (for item in items:), while a while loop repeats as long as a condition is true. break exits a loop early and continue skips to the next iteration.",
+        "Python has two loops: for, which walks through lists, strings or range() values, and while, which keeps running while its condition holds. Use break to stop and continue to skip an iteration.",
+        "Use a for loop when you know what to iterate over, for example for i in range(5), and a while loop when you repeat until a condition changes. Be careful that a while condition eventually becomes false."
+      ]
+    },
+    {
+      "tag": "python_classes",
+      "patterns": ["Explain Python classes", "What is object-oriented programming?", "What is a class and an object?", "What does __init__ do?", "What is self in Python?", "What is inheritance?", "How do I create a class?", "What is a method?", "Explain OOP", "How do I make an object from a class?", "What is encapsulation?", "What is the difference between a class and an instance?"],
+      "responses": [
+        "A class is a blueprint for objects. In Python you define one with class, set up attributes in __init__ (using self for the instance), and add methods. Objects are instances created from the class.",
+        "Object-oriented programming organises code into classes that bundle data (attributes) and behaviour (methods). Inheritance lets one class reuse and extend another, and objects are instances of a class.",
+        "In Python, class Dog: defines a type, __init__ initialises each new object, self refers to the current instance, and methods are functions defined inside the class."
+      ]
+    },
+    {
+      "tag": "python_exceptions",
+      "patterns": ["How do I handle exceptions in Python?", "What is try and except?", "How do I catch an error in Python?", "What does finally do?", "How do I raise an exception?", "What is a ValueError?", "How can I stop my program crashing on bad input?", "Explain error handling", "What is a KeyError?", "Can I catch multiple exception types?", "What is exception handling?", "What does the raise keyword do?"],
+      "responses": [
+        "Exceptions are errors raised while a program runs. Wrap risky code in try:, handle problems in except ValueError:, use else for success and finally for cleanup, and use raise to signal an error yourself.",
+        "To handle errors in Python use try/except. The code in try runs normally, and if an exception such as ValueError or KeyError occurs, the matching except block runs instead of crashing the program.",
+        "Use try and except to catch specific exception types, finally for code that must always run, and raise to throw your own exception when something is wrong."
       ]
     },
     {
       "tag": "debugging",
-      "patterns": [
-        "My code is not working",
-        "Can you help me debug my code?",
-        "Why am I getting an error?",
-        "How do I fix a Python error?",
-        "My program keeps crashing",
-        "I'm getting a syntax error",
-        "How do I find bugs in my program?",
-        "Can you explain this error message?"
-      ],
+      "patterns": ["My code is not working", "Can you help me debug my code?", "Why am I getting an error?", "How do I fix a Python error?", "My program keeps crashing", "I'm getting a syntax error", "How do I find bugs in my program?", "Can you explain this error message?", "My script gives the wrong output", "What does this traceback mean?", "How do I debug Python?", "Something is broken in my code"],
       "responses": [
         "I'd be happy to help debug your code! Share the code and the error message you're receiving.",
-        "Debugging involves identifying and fixing errors in a program. Start by checking the error message and the line where it occurs.",
-        "Let's troubleshoot this together. Send me the relevant code and I'll help identify the problem."
+        "Debugging means finding and fixing errors. Start by reading the error message and the line number it points to, then check the values of your variables around that line.",
+        "Let's troubleshoot this together. Send me the relevant code and the full error message, and I'll help identify the problem."
       ]
     },
     {
-      "tag": "machine_learning",
-      "patterns": [
-        "What is machine learning?",
-        "Explain supervised learning",
-        "What is unsupervised learning?",
-        "What is classification in machine learning?",
-        "Explain regression models",
-        "What is a decision tree?",
-        "How does random forest work?",
-        "What is overfitting?",
-        "What is the difference between classification and regression?"
-      ],
+      "tag": "machine_learning_basics",
+      "patterns": ["What is machine learning?", "Explain machine learning", "How do machines learn from data?", "What is the difference between AI and machine learning?", "Define machine learning", "Why is machine learning useful?", "How does a model make predictions?", "Give me an introduction to ML", "What is a training set?", "What are features and labels?", "What is artificial intelligence?", "How is ML different from normal programming?"],
       "responses": [
-        "Machine learning is a branch of artificial intelligence where computers learn patterns from data to make predictions or decisions.",
-        "Supervised learning uses labelled training data, while unsupervised learning finds patterns in data without labelled outputs.",
-        "Overfitting happens when a model learns the training data too closely and struggles to generalise to unseen data."
+        "Machine learning is a branch of artificial intelligence where computers learn patterns from data to make predictions or decisions, instead of being explicitly programmed with rules.",
+        "In machine learning, a model is trained on example data (features and, often, labels) so it can find patterns and then make predictions on new, unseen data.",
+        "Machine learning lets software improve from experience. You give an algorithm a training dataset, it learns patterns, and it then applies them to new inputs."
+      ]
+    },
+    {
+      "tag": "supervised_unsupervised",
+      "patterns": ["Explain supervised learning", "What is unsupervised learning?", "What is the difference between supervised and unsupervised learning?", "What is clustering?", "What is reinforcement learning?", "What are labelled examples?", "Which learning type uses labels?", "What is k-means?", "Do I need labelled data?", "What types of machine learning are there?", "What is semi-supervised learning?", "How does a model learn without labels?"],
+      "responses": [
+        "Supervised learning trains on labelled data (inputs paired with the correct outputs), unsupervised learning finds structure such as clusters in unlabelled data, and reinforcement learning learns by trial and error from rewards.",
+        "The main types of machine learning are supervised (learn from labelled examples), unsupervised (discover patterns without labels, e.g. clustering with k-means) and reinforcement learning (learn from rewards).",
+        "The difference is the data: supervised learning has correct answers to learn from, unsupervised learning doesn't and looks for groups or structure, and reinforcement learning learns from feedback while acting."
+      ]
+    },
+    {
+      "tag": "classification_regression",
+      "patterns": ["What is classification in machine learning?", "Explain regression models", "What is the difference between classification and regression?", "What is linear regression?", "What is logistic regression?", "How do I predict a number versus a category?", "What is a classifier?", "What is a regression problem?", "Is house price prediction classification or regression?", "What is binary classification?", "What is multi-class classification?", "What metrics evaluate a classifier?"],
+      "responses": [
+        "Classification predicts a category (for example spam or not spam), while regression predicts a continuous number (for example a house price). Linear regression and logistic regression are classic starting models.",
+        "If the output is a label, it's a classification problem; if the output is a numeric value, it's regression. Classifiers are often judged with accuracy, precision and recall, and regression with error measures like MSE.",
+        "Classification assigns inputs to classes (binary or multi-class), and regression predicts quantities. Despite its name, logistic regression is used for classification."
+      ]
+    },
+    {
+      "tag": "decision_trees",
+      "patterns": ["What is a decision tree?", "How does random forest work?", "What is an ensemble method?", "What is gradient boosting?", "How does a tree split the data?", "What is a random forest?", "What is bagging?", "Explain tree-based models", "What is XGBoost?", "How do trees make predictions?", "What is a leaf node?", "Why combine many trees?"],
+      "responses": [
+        "A decision tree makes predictions by asking a series of yes/no questions about the features, splitting the data at each node until it reaches a leaf with a prediction. Random forests and boosting combine many trees for better accuracy.",
+        "Tree-based models split data on feature thresholds. A random forest averages many trees trained on random subsets (bagging), while gradient boosting builds trees one after another to fix earlier mistakes.",
+        "Decision trees are easy to interpret but can overfit. Ensembles such as random forests and XGBoost combine many trees to make predictions more accurate and stable."
+      ]
+    },
+    {
+      "tag": "overfitting",
+      "patterns": ["What is overfitting?", "What is underfitting?", "Why does my model perform well on training data but badly on new data?", "How do I know if my model is overfitting?", "What is generalisation?", "What is the bias-variance tradeoff?", "What is a validation set?", "Why do we split data into train and test sets?", "What is cross-validation?", "My training accuracy is high but test accuracy is low", "What does it mean when a model memorises data?", "What is a test set?"],
+      "responses": [
+        "Overfitting happens when a model learns the training data too closely, including its noise, and struggles to generalise to unseen data. Underfitting is the opposite: the model is too simple to capture the pattern.",
+        "To check generalisation you split data into training, validation and test sets. A large gap between training and test performance is the classic sign of overfitting.",
+        "A model that memorises the training set does well on it but badly on new data. Validation sets and cross-validation help detect this and balance bias against variance."
       ]
     },
     {
       "tag": "neural_networks",
-      "patterns": [
-        "What is a neural network?",
-        "Explain deep learning",
-        "What is an activation function?",
-        "How does backpropagation work?",
-        "What is gradient descent?",
-        "Explain stochastic gradient descent",
-        "What is the purpose of an optimizer?",
-        "What does dropout do?",
-        "How do neural networks learn?"
-      ],
+      "patterns": ["What is a neural network?", "Explain deep learning", "What is a hidden layer?", "What is a neuron in a neural network?", "How are neural networks structured?", "What are weights and biases?", "What is the difference between machine learning and deep learning?", "What is a feedforward network?", "What is an input layer?", "How do neural networks work?", "Why are they called neural networks?", "What is a multilayer perceptron?"],
       "responses": [
-        "A neural network is a machine learning model inspired by the structure of biological brains. It consists of interconnected layers of artificial neurons.",
-        "Backpropagation calculates gradients of the loss with respect to model parameters so that the weights can be updated during training.",
-        "Gradient descent is an optimization algorithm that updates model parameters in the direction that reduces the loss function."
+        "A neural network is a machine learning model inspired by the brain. It is made of layers of connected artificial neurons, each applying weights and a bias to its inputs, with hidden layers between the input and output.",
+        "Deep learning uses neural networks with many layers. Each layer transforms its input using learned weights and biases, so later layers can represent increasingly complex patterns.",
+        "In a feedforward network (or multilayer perceptron), data flows from the input layer through one or more hidden layers to the output layer, with each connection having a learned weight."
       ]
     },
     {
-      "tag": "nlp",
-      "patterns": [
-        "What is natural language processing?",
-        "Explain NLP",
-        "What is tokenization?",
-        "What is lemmatization?",
-        "What is stemming?",
-        "What are stop words?",
-        "What is bag of words?",
-        "How do computers understand text?",
-        "What is text preprocessing?"
-      ],
+      "tag": "activation_functions",
+      "patterns": ["What is an activation function?", "What is ReLU?", "Why do we need non-linearity?", "What is the sigmoid function?", "What is softmax?", "What is tanh?", "Which activation function should I use?", "What is the vanishing gradient problem?", "What does ReLU do?", "Explain activation functions", "What is leaky ReLU?", "How does softmax turn scores into probabilities?"],
       "responses": [
-        "Natural Language Processing, or NLP, is a field of AI that allows computers to process and understand human language.",
-        "Tokenization breaks text into smaller units called tokens, which can be words or subwords.",
-        "Lemmatization converts words into their dictionary form, while stemming reduces words by removing prefixes or suffixes.",
-        "Bag of Words represents text as numerical vectors based on the occurrence of words in a vocabulary."
+        "An activation function adds non-linearity to a neuron's output so the network can learn complex patterns. Common ones are ReLU (max(0, x)), sigmoid, tanh and softmax.",
+        "ReLU is the default choice for hidden layers because it is simple and avoids vanishing gradients, sigmoid squashes values to 0-1, tanh to -1 to 1, and softmax turns output scores into probabilities that sum to 1.",
+        "Without activation functions, a stack of layers would just be one linear function. Functions like ReLU, sigmoid and tanh let networks model non-linear relationships, and softmax is used for multi-class outputs."
       ]
     },
     {
-      "tag": "pytorch",
-      "patterns": [
-        "What is PyTorch?",
-        "How do I create a neural network in PyTorch?",
-        "What is nn.Module?",
-        "What is a tensor?",
-        "How does DataLoader work?",
-        "How do I train a model in PyTorch?",
-        "What does loss.backward do?",
-        "What is an optimizer in PyTorch?"
-      ],
+      "tag": "loss_functions",
+      "patterns": ["What is a loss function?", "What is cross entropy loss?", "What is mean squared error?", "How does a model measure its mistakes?", "What is CrossEntropyLoss used for?", "Which loss should I use for classification?", "What is the cost function?", "What does a high loss mean?", "Explain loss functions", "What is binary cross entropy?", "What is the objective function?", "Why do we minimise loss?"],
       "responses": [
-        "PyTorch is a popular machine learning framework used to build, train and deploy neural networks.",
-        "In PyTorch, nn.Module is the base class used to define neural network models.",
-        "A tensor is a multidimensional data structure similar to a NumPy array, but PyTorch tensors also support automatic differentiation and GPU computation."
+        "A loss function measures how far a model's predictions are from the correct answers. Training tries to minimise it. Cross-entropy is typical for classification and mean squared error for regression.",
+        "The loss (or cost) is a single number that says how wrong the model currently is. A high loss means poor predictions, and optimisation adjusts the weights to reduce it.",
+        "Classification models usually use cross-entropy loss, which compares predicted probabilities to the true class, while regression models use losses like MSE that penalise numeric error."
+      ]
+    },
+    {
+      "tag": "backpropagation",
+      "patterns": ["Explain backpropagation", "What is backpropagation?", "How does backpropagation work?", "What is backprop?", "How are gradients calculated in a neural network?", "How do weights get updated after the loss is computed?", "What is the chain rule in neural networks?", "What is the backward pass?", "How does the error flow backwards?", "What is the forward pass versus the backward pass?", "How do neural networks compute gradients?", "Why is backpropagation important?"],
+      "responses": [
+        "Backpropagation calculates the gradient of the loss with respect to every weight, using the chain rule, by propagating the error backwards from the output layer to earlier layers. Those gradients are then used to update the weights.",
+        "After a forward pass computes the prediction and loss, the backward pass works layer by layer from the output to the input, applying the chain rule so each weight gets a gradient showing how it affected the loss.",
+        "Backpropagation is the algorithm that makes training neural networks practical: it efficiently computes all the gradients in one backward sweep so an optimiser can adjust the weights."
+      ]
+    },
+    {
+      "tag": "gradient_descent",
+      "patterns": ["Explain gradient descent", "What is gradient descent?", "How does gradient descent work?", "What is the learning rate?", "What is stochastic gradient descent?", "What is a mini-batch?", "Why does gradient descent get stuck?", "What happens if the learning rate is too high?", "What is a local minimum?", "What is batch size?", "How do we find the minimum of the loss?", "What is an epoch?"],
+      "responses": [
+        "Gradient descent is an optimisation algorithm that repeatedly updates parameters in the direction that reduces the loss, taking steps proportional to the negative gradient. The learning rate sets the step size.",
+        "The learning rate controls the size of each gradient descent step: too high and training can diverge, too low and it becomes very slow. Stochastic and mini-batch versions use small subsets of data per step, and an epoch is one pass over the dataset.",
+        "In gradient descent you compute the gradient of the loss and move the weights a little downhill. Using mini-batches (stochastic gradient descent) makes each step cheaper and adds helpful noise that can help escape poor local minima."
+      ]
+    },
+    {
+      "tag": "optimizers",
+      "patterns": ["What is the purpose of an optimizer?", "What is the Adam optimizer?", "What is the difference between SGD and Adam?", "What is momentum?", "Which optimizer should I use?", "What is RMSprop?", "What is a learning rate scheduler?", "How does Adam adapt the learning rate?", "What are adaptive optimizers?", "What does an optimizer do during training?", "Is Adam better than SGD?", "What is weight decay?"],
+      "responses": [
+        "An optimizer is the algorithm that updates a model's weights using the gradients. SGD is the simple baseline, momentum smooths its updates, and Adam adapts the step size for each parameter, which is why it is a popular default.",
+        "Optimizers such as SGD with momentum, RMSprop and Adam decide how gradients turn into weight updates. Adam combines momentum with per-parameter adaptive learning rates, and schedulers can lower the learning rate over time.",
+        "After the gradients are computed, the optimizer applies them. Adam usually converges faster with little tuning, while SGD with momentum can generalise well when carefully tuned."
+      ]
+    },
+    {
+      "tag": "regularization_dropout",
+      "patterns": ["What does dropout do?", "What is regularisation?", "How do I prevent overfitting in a neural network?", "What is L2 regularization?", "What is early stopping?", "What is batch normalization?", "Why use dropout during training?", "What is data augmentation?", "What is L1 regularization?", "How do I make my model generalise better?", "What dropout rate should I use?", "Does dropout apply at inference time?"],
+      "responses": [
+        "Regularisation techniques reduce overfitting. Dropout randomly switches off a fraction of neurons during training so the network can't rely on any one of them; it is turned off at inference time.",
+        "To help a network generalise you can use dropout, L1 or L2 weight penalties, early stopping, data augmentation and batch normalisation, or simply get more training data.",
+        "Dropout, weight decay (L2) and early stopping all constrain a model so it doesn't memorise the training set. Dropout is only active in training mode, not when making predictions."
+      ]
+    },
+    {
+      "tag": "convolutional_neural_networks",
+      "patterns": ["What is a CNN?", "Explain convolutional neural networks", "How do convolutional neural networks work?", "What are convolution layers?", "What is pooling in CNNs?", "What is a kernel in a CNN?", "How are CNNs used in computer vision?", "What is the difference between CNN and ANN?", "How do neural networks recognise images?", "What is max pooling?", "What is a feature map?", "What is a filter in image processing networks?"],
+      "responses": [
+        "A Convolutional Neural Network (CNN) is a deep learning architecture designed for images. It uses convolutional filters (kernels) to extract spatial features, pooling layers to shrink them, and fully connected layers to classify.",
+        "CNNs slide small filters over an image to produce feature maps, learning simple patterns such as edges first and more complex shapes in deeper layers, with pooling reducing the size between layers.",
+        "Unlike a plain fully connected network, a CNN shares small convolutional kernels across the whole image, which makes it efficient and well suited to computer vision tasks such as image classification."
+      ]
+    },
+    {
+      "tag": "nlp_basics",
+      "patterns": ["What is natural language processing?", "Explain NLP", "How do computers understand text?", "What are NLP applications?", "How does a chatbot understand language?", "What can NLP be used for?", "What is intent classification?", "What is sentiment analysis?", "How do machines process human language?", "What is text classification?", "What is named entity recognition?", "What is a language model?"],
+      "responses": [
+        "Natural Language Processing (NLP) is a field of AI that lets computers process and understand human language, for tasks like chatbots, translation, sentiment analysis and text classification.",
+        "Computers can't read text directly, so NLP converts it into numbers, for example with tokenisation and bag-of-words vectors, so models can classify intent, detect sentiment or extract entities.",
+        "NLP covers applications such as intent classification in chatbots, sentiment analysis, named entity recognition, translation and language models."
+      ]
+    },
+    {
+      "tag": "tokenization",
+      "patterns": ["What is tokenization?", "What is a token?", "How do I split a sentence into words?", "What does a tokenizer do?", "What is word tokenization?", "What is subword tokenization?", "How does NLTK tokenise text?", "Why do we tokenise text?", "How is text broken into pieces for a model?", "What is word_tokenize?", "What is sentence tokenization?", "How are sentences split into tokens?"],
+      "responses": [
+        "Tokenisation breaks text into smaller units called tokens, which can be words, subwords or sentences, so a model can process them. For example, 'I like AI' becomes ['I', 'like', 'AI'].",
+        "A tokeniser splits raw text into tokens. Word tokenisers (like NLTK's word_tokenize) split on words and punctuation, while subword tokenisers split rare words into smaller pieces.",
+        "Before text can be turned into numbers it has to be tokenised, meaning split into words, subwords or sentences. It is usually the first step in an NLP pipeline."
+      ]
+    },
+    {
+      "tag": "lemmatization_stemming",
+      "patterns": ["What is lemmatization?", "What is stemming?", "What is the difference between stemming and lemmatization?", "What does a lemmatizer do?", "How do I reduce words to their root form?", "What is a lemma?", "Why do we normalise words?", "What does the Porter stemmer do?", "Why would I convert 'running' to 'run'?", "What is WordNetLemmatizer?", "Is stemming faster than lemmatization?", "How do I get the base form of a word?"],
+      "responses": [
+        "Lemmatisation converts a word to its dictionary form (its lemma), for example 'better' becomes 'good', while stemming crudely chops off prefixes or suffixes, so 'running' might become 'run' or 'runn'.",
+        "Both reduce words to a common base form so that variants like 'learns' and 'learning' are treated alike. Stemming is faster but rougher, and lemmatisation uses a dictionary such as WordNet to be more accurate.",
+        "A lemmatiser like NLTK's WordNetLemmatizer returns real words, whereas a stemmer such as the Porter stemmer just applies suffix-stripping rules."
+      ]
+    },
+    {
+      "tag": "text_preprocessing",
+      "patterns": ["What are stop words?", "What is text preprocessing?", "How do I clean text data?", "Should I remove punctuation from text?", "Why do we lowercase text?", "How do I remove stop words?", "What steps come before vectorising text?", "What does it mean to normalise text?", "Is removing stop words always a good idea?", "What is text cleaning?", "How do I prepare text for machine learning?", "What are common words like 'the' and 'is' called?"],
+      "responses": [
+        "Text preprocessing cleans raw text before modelling: lowercasing, removing punctuation, tokenising, optionally removing stop words (very common words like 'the' and 'is') and normalising words with stemming or lemmatisation.",
+        "Stop words are very frequent words that carry little meaning on their own. Removing them can reduce noise, but words like 'not' change meaning, so it is not always a good idea.",
+        "To prepare text for a model you typically lowercase it, strip punctuation, tokenise, and normalise the words. Which steps to apply depends on the task and how much meaning they might remove."
+      ]
+    },
+    {
+      "tag": "bag_of_words",
+      "patterns": ["What is bag of words?", "How do I turn text into numbers?", "What is a vocabulary in NLP?", "What is a word vector?", "What is TF-IDF?", "What is one-hot encoding of words?", "What are word embeddings?", "What is the difference between bag of words and embeddings?", "How does a bag of words ignore word order?", "How do I vectorise a sentence?", "What is a document-term matrix?", "What is text vectorisation?"],
+      "responses": [
+        "Bag of Words represents text as a numeric vector with one entry per word in the vocabulary, showing which words (or how often) appear. It ignores word order and grammar.",
+        "To turn text into numbers you can use Bag of Words or TF-IDF, which count and weight words from a fixed vocabulary, or word embeddings, which map words to dense vectors that capture meaning.",
+        "A bag-of-words vector is simple and effective for small tasks such as intent classification, but it can't tell 'dog bites man' from 'man bites dog' because it throws away word order."
+      ]
+    },
+    {
+      "tag": "pytorch_basics",
+      "patterns": ["What is PyTorch?", "Why use PyTorch?", "What is the difference between PyTorch and TensorFlow?", "How do I install PyTorch?", "Is PyTorch good for beginners?", "Who created PyTorch?", "What can I build with PyTorch?", "What is torch?", "Can PyTorch run on a GPU?", "What is a dynamic computation graph?", "What is autograd?", "Is PyTorch a deep learning library?"],
+      "responses": [
+        "PyTorch is an open-source machine learning framework for building, training and deploying neural networks. It is known for its Pythonic style, dynamic computation graphs and automatic differentiation (autograd).",
+        "PyTorch lets you define models in ordinary Python, run them on CPU or GPU, and compute gradients automatically with autograd. It is widely used in research and production.",
+        "Compared with TensorFlow, PyTorch is often seen as more intuitive because it builds the computation graph dynamically as your code runs. You install it with pip or conda from pytorch.org."
+      ]
+    },
+    {
+      "tag": "pytorch_tensors",
+      "patterns": ["What is a tensor?", "How do I create a tensor in PyTorch?", "What is the difference between a tensor and a NumPy array?", "How do I move a tensor to the GPU?", "How do I reshape a tensor?", "What is tensor shape?", "What is torch.tensor?", "How do I convert a NumPy array to a tensor?", "What are tensor data types?", "How do I check a tensor's dtype?", "How do I add two tensors?", "What is a 2D tensor?"],
+      "responses": [
+        "A tensor is PyTorch's core data structure, a multidimensional array like a NumPy array, but it can run on a GPU and track gradients for automatic differentiation. Create one with torch.tensor([1, 2, 3]).",
+        "In PyTorch you create tensors with torch.tensor, torch.zeros or torch.from_numpy, inspect them with .shape and .dtype, reshape with .view or .reshape, and move them to the GPU with .to('cuda').",
+        "Tensors are like NumPy arrays with extra abilities: GPU support and autograd. You can convert between the two with torch.from_numpy() and tensor.numpy()."
+      ]
+    },
+    {
+      "tag": "pytorch_model_creation",
+      "patterns": ["How do I create a neural network in PyTorch?", "What is nn.Module?", "How do I define a model class in PyTorch?", "What does the forward method do?", "What is nn.Linear?", "How do I build a model with nn.Sequential?", "How do I add layers to a PyTorch model?", "How do I write a custom model?", "What is super().__init__() in a model?", "How do I print a model's architecture?", "How do I count a model's parameters?", "How do I save and load a model?"],
+      "responses": [
+        "In PyTorch you create a model by subclassing nn.Module. Define layers such as nn.Linear in __init__ and describe how data flows through them in the forward method; nn.Sequential offers a shorter way to stack layers.",
+        "A PyTorch model is a class that inherits from nn.Module: call super().__init__(), create layers (nn.Linear, nn.ReLU, nn.Dropout) as attributes, and implement forward(x) to return the output.",
+        "nn.Module is the base class for all models. Layers you assign to it are registered automatically, so model.parameters() finds the weights, and torch.save(model.state_dict(), path) saves them."
+      ]
+    },
+    {
+      "tag": "pytorch_training",
+      "patterns": ["How do I train a model in PyTorch?", "What does loss.backward do?", "What does optimizer.step do?", "Why do I call optimizer.zero_grad?", "What does a PyTorch training loop look like?", "What is model.train() versus model.eval()?", "What is torch.no_grad?", "How do I run a training epoch?", "How do I update weights in PyTorch?", "What is an optimizer in PyTorch?", "How do I evaluate a model in PyTorch?", "How do I use a loss function in PyTorch?"],
+      "responses": [
+        "A PyTorch training loop repeats these steps for each batch: zero the gradients with optimizer.zero_grad(), run the forward pass, compute the loss, call loss.backward() to compute gradients, and optimizer.step() to update the weights.",
+        "loss.backward() computes the gradients of the loss, optimizer.step() applies them, and optimizer.zero_grad() clears old gradients so they don't accumulate. Use model.train() for training and model.eval() with torch.no_grad() for evaluation.",
+        "To train in PyTorch, create a loss such as nn.CrossEntropyLoss and an optimizer such as torch.optim.Adam, then loop over epochs and batches doing forward pass, loss, backward pass and optimizer step."
+      ]
+    },
+    {
+      "tag": "pytorch_data_loading",
+      "patterns": ["How does DataLoader work?", "What is a PyTorch Dataset?", "How do I batch my data in PyTorch?", "What does shuffle=True do?", "What is TensorDataset?", "How do I create a custom Dataset?", "What is the batch_size argument?", "How do I load data for training?", "What is num_workers?", "How do I iterate over batches?", "Why use a DataLoader?", "How do I split data into train and validation in PyTorch?"],
+      "responses": [
+        "A PyTorch Dataset defines how to get one sample, and a DataLoader wraps it to produce shuffled mini-batches, optionally using several worker processes. You then loop for batch_x, batch_y in loader.",
+        "DataLoader handles batching, shuffling (shuffle=True) and parallel loading for you. Give it a Dataset, such as TensorDataset for tensors or a custom class with __len__ and __getitem__, and set batch_size.",
+        "To feed data to a model in PyTorch you wrap it in a Dataset and a DataLoader, which returns one batch per iteration so training doesn't need the whole dataset in a single step."
       ]
     },
     {
       "tag": "learning_resources",
-      "patterns": [
-        "Where can I learn programming?",
-        "Can you recommend programming courses?",
-        "What are the best websites to learn Python?",
-        "Where can I practise coding?",
-        "Can you recommend machine learning tutorials?",
-        "Where can I learn deep learning?",
-        "What are some good coding resources?"
-      ],
+      "patterns": ["Where can I learn programming?", "Can you recommend programming courses?", "What are the best websites to learn Python?", "Where can I practise coding?", "Can you recommend machine learning tutorials?", "Where can I learn deep learning?", "What are some good coding resources?", "Any good books for learning AI?", "Which YouTube channels teach machine learning?", "Are there free courses for data science?", "Where do I find coding exercises?", "What online platforms teach AI?"],
       "responses": [
-        "You can practise programming on HackerRank, LeetCode and Codewars. For structured courses, explore freeCodeCamp and Coursera.",
-        "For machine learning, consider the courses and tutorials from Andrew Ng, StatQuest and freeCodeCamp.",
-        "I recommend combining video tutorials with hands-on projects. Building things yourself is one of the best ways to learn."
+        "Good places to learn are freeCodeCamp, Coursera, edX, and for practice HackerRank, LeetCode and Codewars. For machine learning, Andrew Ng's courses, fast.ai and StatQuest are popular.",
+        "I recommend combining a structured course (Coursera, freeCodeCamp, fast.ai) with hands-on practice and projects. Building things yourself is one of the best ways to learn programming or AI.",
+        "For tutorials, try the official Python and PyTorch documentation, Kaggle Learn, StatQuest and 3Blue1Brown on YouTube, and practise on sites such as LeetCode and HackerRank."
       ]
     },
     {
       "tag": "project_ideas",
-      "patterns": [
-        "Give me some programming project ideas",
-        "What AI project should I build?",
-        "Suggest a beginner machine learning project",
-        "I want to build an NLP project",
-        "What are some good Python projects?",
-        "Give me a computer vision project idea",
-        "Suggest a project for my portfolio",
-        "What should I build to improve my skills?"
-      ],
+      "patterns": ["Give me some programming project ideas", "What AI project should I build?", "Suggest a beginner machine learning project", "I want to build an NLP project", "What are some good Python projects?", "Give me a computer vision project idea", "Suggest a project for my portfolio", "What should I build to improve my skills?", "I need an idea for a final year project", "What is a fun coding project?", "Any ideas for a deep learning project?", "What can I build with my chatbot skills?"],
       "responses": [
-        "You could build a sentiment analysis application, an AI chatbot, a recommendation system or a handwritten digit classifier.",
-        "For a beginner machine learning project, try predicting house prices or classifying customer reviews.",
-        "A great portfolio project is one that solves a real problem and demonstrates your ability to design, implement and test a complete application."
+        "Some good project ideas: a sentiment analysis app, an AI chatbot, a recommendation system, a handwritten digit classifier, or a house price predictor.",
+        "Pick a project that solves a real problem and that you can finish, like a text classifier, an image classifier, a to-do or expense tracker, or a web scraper with a dashboard.",
+        "A great portfolio project is one that demonstrates the full cycle: collecting data, building and testing a model or application, and presenting it with a clear README and a simple web interface."
       ]
     },
     {
       "tag": "study_plan",
-      "patterns": [
-        "How should I learn machine learning?",
-        "Can you create a study plan for me?",
-        "What should I learn before deep learning?",
-        "How do I become better at programming?",
-        "What should I learn after Python?",
-        "How should I prepare for an AI internship?",
-        "What is the best order to learn AI?",
-        "Can you suggest a learning roadmap?"
-      ],
+      "patterns": ["How should I learn machine learning?", "Can you create a study plan for me?", "What should I learn before deep learning?", "How do I become better at programming?", "What should I learn after Python?", "How should I prepare for an AI internship?", "What is the best order to learn AI?", "Can you suggest a learning roadmap?", "I want to become a machine learning engineer, where do I start?", "How long does it take to learn AI?", "What maths do I need for machine learning?", "What skills do I need for data science?"],
       "responses": [
-        "Start with Python, NumPy, pandas and basic statistics. Then learn classical machine learning before moving on to neural networks and deep learning.",
-        "I recommend learning concepts in stages and building small projects after each major topic.",
-        "For AI internships, develop your Python, data analysis, machine learning and software engineering skills while building projects to demonstrate your knowledge."
+        "A solid roadmap: learn Python, then NumPy, pandas and basic statistics and linear algebra, then classical machine learning, and finally neural networks and deep learning with PyTorch.",
+        "I recommend learning in stages and building a small project after each stage: programming fundamentals, data handling, core machine learning, deep learning, and then a specialisation such as NLP or computer vision.",
+        "Build strong foundations in Python, maths (linear algebra, calculus, probability) and data analysis, then add machine learning and software engineering skills, and show your knowledge through projects."
       ]
     }
   ]

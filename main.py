@@ -1,6 +1,8 @@
 import os
 import json
 import random
+import hashlib
+import datetime
 
 import nltk
 import numpy as np
@@ -31,10 +33,42 @@ class ChatbotModel(nn.Module):
 
         return x
 
+# Words that carry meaning for intent classification and must never be
+# removed as stop words (negations, question words, relations).
+KEEP_WORDS = {
+    "not", "no", "nor", "n't", "never", "what", "why", "how", "which",
+    "who", "when", "where", "before", "after", "between", "against",
+    "than", "can", "should", "over", "under", "up", "down", "off",
+}
+
+
+def get_stop_words():
+    """NLTK English stop words minus words that change meaning."""
+    from nltk.corpus import stopwords
+
+    return set(stopwords.words("english")) - KEEP_WORDS
+
+
 class ChatbotAssistant:
 
-    def __init__(self, intents_path, function_mappings = None, confidence_threshold=0.65):
+    def __init__(
+        self,
+        intents_path,
+        function_mappings = None,
+        confidence_threshold=0.65,
+        remove_punctuation=False,
+        remove_stop_words=False,
+    ):
         self.model = None
+        self.remove_punctuation = remove_punctuation
+        self.remove_stop_words = remove_stop_words
+        self._stop_words = None
+
+        # Set by load_model(): metadata saved with the checkpoint and the
+        # result of comparing it with the current intents file.
+        self.checkpoint_metadata = None
+        self.checkpoint_status = "not_loaded"
+        self.checkpoint_message = ""
         self.intents_path = intents_path
 
         self.documents = []
@@ -61,11 +95,80 @@ class ChatbotAssistant:
         self.y = None
 
     @staticmethod
-    def tokenize_and_lemmatize(text):
+    def tokenize_and_lemmatize(text, remove_punctuation=False, stop_words=None):
         lemmatizer = nltk.WordNetLemmatizer()
         words = nltk.word_tokenize(text)
-        words = [lemmatizer.lemmatize(word.lower()) for word in words]
+        words = [word.lower() for word in words]
+
+        if stop_words:
+            # Check the surface form first ("does"), before lemmatising it.
+            words = [word for word in words if word not in stop_words]
+
+        words = [lemmatizer.lemmatize(word) for word in words]
+
+        if remove_punctuation:
+            # Drop pure punctuation and contraction fragments such as "'s".
+            # "n't" is kept because it is a negation.
+            words = [
+                word for word in words
+                if any(ch.isalnum() for ch in word)
+                and not word.startswith("'")
+            ]
+
         return words
+
+    def preprocess(self, text):
+        """Single preprocessing path used for BOTH training and inference."""
+        if self.remove_stop_words and self._stop_words is None:
+            self._stop_words = get_stop_words()
+
+        return self.tokenize_and_lemmatize(
+            text,
+            remove_punctuation=self.remove_punctuation,
+            stop_words=self._stop_words if self.remove_stop_words else None,
+        )
+
+    @staticmethod
+    def compute_intents_hash(intents_path):
+        """Hash of the intents *content* (ignores formatting/line endings)."""
+        with open(intents_path, "r", encoding="utf-8") as file:
+            data = json.load(file)
+
+        canonical = json.dumps(
+            data, sort_keys=True, ensure_ascii=False, separators=(",", ":")
+        )
+        return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+    def check_freshness(self):
+        """Compare the loaded checkpoint with the current intents file.
+
+        Returns (status, message); status is one of:
+        fresh, stale, unknown (old checkpoint without metadata),
+        intents_missing.
+        """
+        metadata = self.checkpoint_metadata
+
+        if not metadata or "intents_hash" not in metadata:
+            return (
+                "unknown",
+                "Checkpoint has no training metadata, so it cannot be "
+                "compared with intents.json. Run `python train.py`.",
+            )
+
+        if not os.path.isfile(self.intents_path):
+            return (
+                "intents_missing",
+                f"Intent file not found: {self.intents_path}",
+            )
+
+        if self.compute_intents_hash(self.intents_path) != metadata["intents_hash"]:
+            return (
+                "stale",
+                "intents.json has changed since the model was trained. "
+                "Run `python train.py` to retrain, then restart the backend.",
+            )
+
+        return ("fresh", "Checkpoint matches intents.json.")
 
     def bag_of_words(self, words):
         word_set = set(words)
@@ -129,7 +232,7 @@ class ChatbotAssistant:
                         f"Invalid pattern in intent '{tag}'."
                     )
 
-                pattern_words = self.tokenize_and_lemmatize(
+                pattern_words = self.preprocess(
                     pattern
                 )
 
@@ -287,7 +390,20 @@ class ChatbotAssistant:
 
             "input_size": len(self.vocabulary),
 
-            "output_size": len(self.intents)
+            "output_size": len(self.intents),
+
+            "metadata": {
+                "intents_hash": self.compute_intents_hash(
+                    self.intents_path
+                ),
+                "intent_tags": list(self.intents),
+                "trained_at": datetime.datetime.now(
+                    datetime.timezone.utc
+                ).isoformat(),
+                "pattern_count": len(self.documents),
+                "remove_punctuation": bool(self.remove_punctuation),
+                "remove_stop_words": bool(self.remove_stop_words),
+            },
 
         }
 
@@ -361,10 +477,32 @@ class ChatbotAssistant:
 
         self.model.eval()
 
+        # Use exactly the preprocessing the model was trained with.
+        self.checkpoint_metadata = checkpoint.get("metadata")
+        metadata = self.checkpoint_metadata or {}
+        self.remove_punctuation = bool(metadata.get("remove_punctuation", False))
+        self.remove_stop_words = bool(metadata.get("remove_stop_words", False))
+
+        self.checkpoint_status, self.checkpoint_message = (
+            self.check_freshness()
+        )
+
         print("Model loaded successfully!")
 
+        if self.checkpoint_status != "fresh":
+            print(f"WARNING ({self.checkpoint_status}): {self.checkpoint_message}")
 
-    def process_message(self, input_message):
+
+    def predict(self, input_message):
+        """Run the model and return prediction metadata.
+
+        Returns a dict with:
+          predicted_intent: top intent from the model (None if the model was
+                            never run, e.g. empty/unknown vocabulary input)
+          confidence:       softmax score of the top intent (None if not run)
+          recognized:       True if the prediction passed the threshold
+          response:         the reply text (fallback when not recognized)
+        """
 
         if self.model is None:
             raise RuntimeError(
@@ -374,28 +512,37 @@ class ChatbotAssistant:
         if not isinstance(input_message, str):
             raise TypeError("Message must be a string.")
 
-        if not input_message.strip():
-            return self.fallback_response
+        unrecognized = {
+            "predicted_intent": None,
+            "confidence": None,
+            "recognized": False,
+            "response": self.fallback_response,
+        }
 
-        words = self.tokenize_and_lemmatize(
+        if not input_message.strip():
+            return unrecognized
+
+        words = self.preprocess(
             input_message
         )
 
         vocabulary_set = set(self.vocabulary)
 
+        # Punctuation-only matches (e.g. "???") don't count as known words.
         known_words = [
             word for word in words
             if word in vocabulary_set
+            and any(ch.isalnum() for ch in word)
         ]
 
         if not known_words:
-            return self.fallback_response
+            return unrecognized
 
         # Step 3: Convert to Bag of Words
         bag = self.bag_of_words(words)
 
         if not any(bag):
-            return self.fallback_response
+            return unrecognized
 
         bag_tensor = torch.tensor(
             [bag],
@@ -419,15 +566,21 @@ class ChatbotAssistant:
 
         confidence = confidence.item()
 
-        if confidence < self.confidence_threshold:
-            return self.fallback_response
-
         predicted_class_index = predicted.item()
 
         predicted_intent = self.intents[
             predicted_class_index
         ]
 
+        if confidence < self.confidence_threshold:
+            return {
+                "predicted_intent": predicted_intent,
+                "confidence": confidence,
+                "recognized": False,
+                "response": self.fallback_response,
+            }
+
+        # function_mappings are developer-supplied, never user-supplied.
         if (
             self.function_mappings
             and predicted_intent in self.function_mappings
@@ -438,7 +591,12 @@ class ChatbotAssistant:
             )
 
             if function_result is not None:
-                return function_result
+                return {
+                    "predicted_intent": predicted_intent,
+                    "confidence": confidence,
+                    "recognized": True,
+                    "response": function_result,
+                }
 
         # Step 8: Return response
         responses = self.intents_responses.get(
@@ -447,6 +605,19 @@ class ChatbotAssistant:
         )
 
         if responses:
-            return random.choice(responses)
+            return {
+                "predicted_intent": predicted_intent,
+                "confidence": confidence,
+                "recognized": True,
+                "response": random.choice(responses),
+            }
 
-        return self.fallback_response
+        return {
+            "predicted_intent": predicted_intent,
+            "confidence": confidence,
+            "recognized": False,
+            "response": self.fallback_response,
+        }
+
+    def process_message(self, input_message):
+        return self.predict(input_message)["response"]
